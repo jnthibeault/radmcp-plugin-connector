@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0 - 2026-10-16
+
+- Initial public release.
+- Added secure plugin and tool registration helpers.
+- Added required WordPress capability checks for every tool.
+- Added bounded argument validation, strict schemas, secret redaction, output limits, and exception containment.
+- Added a complete integration example and standalone validation suite.

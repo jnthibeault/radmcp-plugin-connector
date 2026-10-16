@@ -1,0 +1,14 @@
+{
+  "name": "radgroup/radmcp-plugin-connector",
+  "description": "Security-first connector for exposing WordPress plugin tools through RADMCP.",
+  "type": "library",
+  "license": "Apache-2.0",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "RADGroup\\RADMCP\\Connector\\": "src/"
+    }
+  }
+}
