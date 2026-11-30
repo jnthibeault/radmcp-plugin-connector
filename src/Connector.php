@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/Security.php';
 
 final class Connector {
-	public const VERSION = '1.0.0';
+	public const VERSION = '1.1.0';
 
 	/** @var array<string,bool> */
 	private static array $registered = array();
@@ -51,7 +51,8 @@ final class Connector {
 						'label'           => $config['label'],
 						'description'     => $config['description'],
 						'version'         => $config['version'],
-						'default_enabled' => false,
+						'default_enabled' => $config['default_enabled'],
+						'default_mutations' => $config['default_mutations'],
 						'source'          => 'connector',
 						'register_tools'  => static function ( $registry ) use ( $config ): void {
 							if ( ! is_object( $registry ) || ! is_callable( array( $registry, 'register' ) ) ) {
@@ -169,6 +170,8 @@ final class Connector {
 			'label'       => $label,
 			'description' => $description,
 			'version'     => isset( $config['version'] ) && is_scalar( $config['version'] ) ? sanitize_text_field( (string) $config['version'] ) : null,
+			'default_enabled' => ! empty( $config['default_enabled'] ),
+			'default_mutations' => ! empty( $config['default_mutations'] ),
 			'tools'       => array_values( $tools ),
 		);
 	}

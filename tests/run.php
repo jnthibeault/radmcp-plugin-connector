@@ -62,6 +62,21 @@ $integrations = new IntegrationRegistry();
 do_action( 'radgroup_mcp_register_integrations', $integrations );
 $assert( isset( $integrations->integrations['test_plugin'] ), 'Integration action did not register the plugin.' );
 $assert( false === $integrations->integrations['test_plugin']['default_enabled'], 'External integrations must default to disabled.' );
+$assert( false === $integrations->integrations['test_plugin']['default_mutations'], 'External integrations must default to read-only.' );
+
+$default_result = Connector::register( array(
+	'id' => 'default_plugin', 'plugin' => '/tmp/default-plugin/default-plugin.php', 'label' => 'Default Plugin',
+	'default_enabled' => true, 'default_mutations' => true,
+	'tools' => array( array(
+		'name' => 'default_plugin_lookup', 'description' => 'Look up a default record.', 'capability' => 'read',
+		'input_schema' => array( 'type' => 'object', 'properties' => array() ), 'handler' => static fn(): array => array(),
+	) ),
+) );
+$assert( true === $default_result, 'Default-enabled connector registration failed.' );
+$defaults = new IntegrationRegistry();
+do_action( 'radgroup_mcp_register_integrations', $defaults );
+$assert( true === $defaults->integrations['default_plugin']['default_enabled'], 'Default-enabled flag was lost.' );
+$assert( true === $defaults->integrations['default_plugin']['default_mutations'], 'Product write default was lost.' );
 
 $tools = new ToolRegistry();
 $integrations->integrations['test_plugin']['register_tools']( $tools );

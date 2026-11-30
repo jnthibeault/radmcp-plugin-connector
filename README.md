@@ -4,6 +4,8 @@ RADMCP Plugin Connector is a dependency-free, security-first PHP package for exp
 
 The connector does not create another public endpoint. It registers your tools with RADMCP, which owns authentication, plugin enablement, write-tool controls, request limits, audit logging, and MCP protocol handling.
 
+With RADMCP 1.6.9 or newer, a plugin can opt into default tool availability using `default_enabled => true` and product-scoped write access using `default_mutations => true` in its registration. Both default to false. The site administrator can turn off a default-enabled integration in RADMCP. Tool handlers still require the current user's WordPress capability.
+
 ## Requirements
 
 - WordPress 6.5 or later
