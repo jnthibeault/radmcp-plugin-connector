@@ -105,6 +105,13 @@ $invalid_name = Connector::register(
 );
 $assert( is_wp_error( $invalid_name ) && 'radmcp_connector_invalid_tool_name' === $invalid_name->get_error_code(), 'Cross-plugin tool namespace was accepted.' );
 
+$many_tools = array();
+for ( $index = 0; $index < 101; $index++ ) {
+	$many_tools[] = array( 'name' => 'large_plugin_tool_' . $index, 'description' => 'Read a record.', 'capability' => 'read', 'handler' => static fn(): array => array() );
+}
+$many_result = Connector::register( array( 'id' => 'large_plugin', 'plugin' => '/tmp/large/large.php', 'label' => 'Large', 'tools' => $many_tools ) );
+$assert( true === $many_result, 'A workspace with more than 100 tools was rejected.' );
+
 if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n" );
 	exit( 1 );

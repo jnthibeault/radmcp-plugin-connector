@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/Security.php';
 
 final class Connector {
-	public const VERSION = '1.1.0';
+	public const VERSION = '1.1.1';
 
 	/** @var array<string,bool> */
 	private static array $registered = array();
@@ -127,8 +127,8 @@ final class Connector {
 			return new WP_Error( 'radmcp_connector_invalid_plugin', 'Plugin basename, label, and a bounded description are required.' );
 		}
 		$tools = $config['tools'] ?? null;
-		if ( ! is_array( $tools ) || array() === $tools || count( $tools ) > 100 ) {
-			return new WP_Error( 'radmcp_connector_invalid_tools', 'Provide between 1 and 100 RADMCP tools.' );
+		if ( ! is_array( $tools ) || array() === $tools || count( $tools ) > 200 ) {
+			return new WP_Error( 'radmcp_connector_invalid_tools', 'Provide between 1 and 200 RADMCP tools.' );
 		}
 		$names = array();
 		foreach ( $tools as $index => &$tool ) {
